@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>孙畅宏 · 一本关于不同身份的我的书</title>
+<meta name="description" content="孙畅宏 Sun Changhong 的互动插画书式个人作品集：学生 I LEARN、职场 I WORK、生活 I EXPERIENCE、下一站 WHY NEXT。澳门大学工商管理（市场营销）2027 届，面向研究生申请与秋招。">
+<meta name="author" content="Sun Changhong 孙畅宏">
+<meta name="theme-color" content="#1d2440">
+<meta property="og:type" content="website">
+<meta property="og:title" content="孙畅宏 · 一本关于不同身份的我的书">
+<meta property="og:description" content="四个身份，四条线索：我学什么、我做什么、我怎么生活、以及下一站为什么是这里。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2440'/%3E%3Cpath d='M16 14h14a10 10 0 0 1 10 10v26H26a10 10 0 0 0-10 10z' fill='%23ff9bb4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/book.css">
+<script>
+/* set language before first paint so nothing flashes */
+(function(){try{var l=localStorage.getItem('sc-lang');
+if(l==='en'||l==='zh'){document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='zh'?'zh-CN':'en');}
+if(document.documentElement.dataset.lang==='en'){document.title='Sun Changhong · A book of my several selves';}
+}catch(e){}})();
+</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<a class="pill" href="#student" style="position:fixed;left:-9999px;top:12px;z-index:99" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">
+  <span class="zh">跳到正文</span><span class="en">Skip to content</span>
+</a>
+
+<!-- ===================================================== top bar -->
+<header class="topbar">
+  <a class="brand" href="#cover" data-goto="cover">
+    孙畅宏 <small>Sun Changhong</small>
+  </a>
+  <span class="topbar__spacer"></span>
+  <div class="tools">
+    <button class="pill pill--sm" id="langBtn" type="button" aria-label="切换语言 / Switch language">
+      <span class="zh">EN</span><span class="en">中文</span>
+    </button>
+    <a class="pill pill--sm pill--pink" href="cv.html">
+      <span class="zh">一键简历</span><span class="en">Résumé</span> ↗
+    </a>
+  </div>
+</header>
+
+<!-- ===================================================== chapter rail -->
+<nav class="rail" id="rail" aria-label="章节导航 / Chapters"></nav>
+<nav class="chipnav" id="chipnav" aria-label="章节导航 / Chapters"></nav>
+
+<!-- ===================================================== the book -->
+<main class="book" id="book">
+
+  <section class="page" id="pg-cover" data-chapter="cover" aria-label="封面 Cover">
+    <div class="page__scroll"><div class="page__inner page__inner--wide"></div></div>
+  </section>
+
+  <section class="page" id="pg-student" data-chapter="student" aria-label="01 学生 Student">
+    <div class="page__scroll"><div class="page__inner"></div></div>
+  </section>
+
+  <section class="page" id="pg-work" data-chapter="work" aria-label="02 职场 Professional">
+    <div class="page__scroll"><div class="page__inner"></div></div>
+  </section>
+
+  <section class="page" id="pg-life" data-chapter="life" aria-label="03 生活 Life">
+    <div class="page__scroll"><div class="page__inner"></div></div>
+  </section>
+
+  <section class="page" id="pg-next" data-chapter="next" aria-label="04 下一站 Why next">
+    <div class="page__scroll"><div class="page__inner"></div></div>
+  </section>
+
+  <section class="page" id="pg-contact" data-chapter="contact" aria-label="05 联系 Contact">
+    <div class="page__scroll"><div class="page__inner"></div></div>
+  </section>
+
+</main>
+
+<!-- ===================================================== folio -->
+<footer class="folio">
+  <span class="folio__ch" id="folioCh">00 · 封面</span>
+  <span class="folio__bar"><span class="folio__fill" id="folioFill"></span></span>
+  <span class="folio__nav">
+    <button class="folio__btn" id="prevBtn" type="button" aria-label="上一页 / Previous page">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="folio__btn" id="nextBtn" type="button" aria-label="下一页 / Next page">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </span>
+</footer>
+
+<!-- ===================================================== overlays -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="详情 Details" aria-hidden="true">
+  <div class="drawer__top">
+    <span class="t-kicker"><span class="zh">详情</span><span class="en">Details</span></span>
+    <button class="drawer__close" id="drawerClose" type="button" aria-label="关闭 / Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片 Photo">
+  <div>
+    <img id="lightboxImg" src="" alt="">
+    <p class="lightbox__cap" id="lightboxCap"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/book.js"></script>
+</body>
+</html>
