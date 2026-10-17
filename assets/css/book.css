@@ -653,7 +653,7 @@ html[data-lang="zh"] .zh.blk{display:block}
   box-shadow:0 10px 24px rgba(9,12,26,.35);
   transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
 }
-.contactItem .qrShot img{display:block;width:clamp(132px,14vw,168px);height:auto;border-radius:9px}
+.contactItem .qrShot img{display:block;width:clamp(150px,16vw,196px);height:auto;border-radius:9px}
 .contactItem .qrShot:hover,.contactItem .qrShot:focus-visible{
   transform:translateY(-3px);border-color:var(--pink);
   box-shadow:0 18px 34px rgba(9,12,26,.5);
@@ -744,10 +744,11 @@ html[data-lang="zh"] .zh.blk{display:block}
   margin-bottom:2px;
 }
 .cv__qr img{
-  width:104px;height:auto;padding:5px;background:#fff;border-radius:9px;
+  width:132px;height:auto;padding:5px;background:#fff;border-radius:9px;
   border:1px solid rgba(29,36,64,.18);
 }
 .cv__qr span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#6f7ba9}
+@media print{.cv__qr img{width:132px}}
 .cv-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:14px 0;
   border-bottom:1px solid rgba(29,36,64,.09)}
 .cv-row:last-child{border-bottom:0}
