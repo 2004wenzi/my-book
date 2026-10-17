@@ -20,8 +20,8 @@ window.SITE = {
     title_en: "BBA in Marketing · University of Macau · Class of 2027",
     tag_zh: "一本关于「不同身份的我」的互动插画书。四个身份，四条线索：我学什么、我做什么、我怎么生活、以及下一站为什么是这里。",
     tag_en: "An interactive picture-book of my several selves. Four identities, four threads: what I learn, what I do, how I live, and why the next stop is where it is.",
+    wechatQr: "assets/img/contact/wechat-qr.jpg",
     email: "18553513926@163.com",
-    phone: "18553513926",
     loc_zh: "中国 · 澳门 / 山东", loc_en: "China · Macau / Shandong",
     school: "University of Macau · 澳门大学",
   },
@@ -442,7 +442,7 @@ window.SITE = {
   contact: {
     head_img:"hand/15-end.png", cta_img:"hand/16-contact.png",
     head_zh:"把这本书合上之前", head_en:"Before you close this book",
-    lead_zh:"如果这里有任何一段值得聊一聊，欢迎直接发邮件或打电话。简历可一键打开，也可以直接打印成 PDF。",
-    lead_en:"If any part of this is worth a conversation, email or call me directly. The résumé opens in one click, or prints straight to PDF.",
+    lead_zh:"如果这里有任何一段值得聊一聊，欢迎发邮件，或者扫下面的微信二维码加我。简历可一键打开，也可以直接打印成 PDF。",
+    lead_en:"If any part of this is worth a conversation, email me or scan the WeChat code below. The résumé opens in one click, or prints straight to PDF.",
   },
 };

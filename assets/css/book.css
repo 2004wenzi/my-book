@@ -645,6 +645,24 @@ html[data-lang="zh"] .zh.blk{display:block}
 }
 .copyBtn:hover{color:var(--pink);border-color:var(--pink)}
 
+/* wechat QR card — replaces the old phone / WeChat text field */
+.contactItem--qr{align-self:start}
+.contactItem .qrShot{
+  display:inline-block;margin-top:10px;padding:8px;line-height:0;cursor:zoom-in;
+  border:1px solid var(--line-2);border-radius:14px;background:#fff;
+  box-shadow:0 10px 24px rgba(9,12,26,.35);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+}
+.contactItem .qrShot img{display:block;width:clamp(132px,14vw,168px);height:auto;border-radius:9px}
+.contactItem .qrShot:hover,.contactItem .qrShot:focus-visible{
+  transform:translateY(-3px);border-color:var(--pink);
+  box-shadow:0 18px 34px rgba(9,12,26,.5);
+}
+.contactItem .qrHint{
+  margin-top:10px;font-family:var(--font-body);font-weight:400;
+  font-size:.72rem;line-height:1.4;letter-spacing:.02em;color:var(--muted);
+}
+
 /* ---------------------------------------------------------------- drawer + lightbox */
 .scrim{
   position:fixed;inset:0;z-index:70;background:rgba(9,12,26,.72);
@@ -721,6 +739,15 @@ html[data-lang="zh"] .zh.blk{display:block}
 }
 .cv h3{font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:-.01em}
 .cv__head{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.cv__qr{
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  margin-bottom:2px;
+}
+.cv__qr img{
+  width:104px;height:auto;padding:5px;background:#fff;border-radius:9px;
+  border:1px solid rgba(29,36,64,.18);
+}
+.cv__qr span{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#6f7ba9}
 .cv-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:14px 0;
   border-bottom:1px solid rgba(29,36,64,.09)}
 .cv-row:last-child{border-bottom:0}

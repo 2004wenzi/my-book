@@ -379,7 +379,16 @@
       '<div class="contactCard">' +
         '<div class="contactGrid">' +
           item("EMAIL", m.email, "mailto:" + m.email, m.email) +
-          item(t({ zh: "电话 / 微信", en: "Phone / WeChat" }), "+86 " + m.phone, "tel:+" + m.phone, m.phone) +
+          '<div class="contactItem contactItem--qr">' +
+            "<h3>" + esc(t({ zh: "微信", en: "WeChat" })) + "</h3>" +
+            '<button class="qrShot" type="button" data-shot="' + esc(m.wechatQr) + '"' +
+              ' data-cap="' + esc(t({ zh: "微信二维码 · 扫码添加", en: "WeChat QR code · scan to add" })) + '"' +
+              ' aria-label="' + esc(t({ zh: "微信二维码，点开放大", en: "WeChat QR code, click to enlarge" })) + '">' +
+              '<img src="' + esc(m.wechatQr) + '" alt="' +
+                esc(t({ zh: "微信二维码", en: "WeChat QR code" })) + '" width="972" height="1409" loading="lazy">' +
+            "</button>" +
+            '<p class="qrHint">' + bi({ zh: "扫码添加 · 点开放大", en: "Scan to add · tap to enlarge" }) + "</p>" +
+          "</div>" +
           item(t({ zh: "简历", en: "Résumé" }), t({ zh: "打开简历", en: "Open résumé" }), "cv.html", "") +
           item(t({ zh: "所在地", en: "Location" }), t({ zh: m.loc_zh, en: m.loc_en }), "", "") +
           item(t({ zh: "学校", en: "School" }), m.school, "", "") +
