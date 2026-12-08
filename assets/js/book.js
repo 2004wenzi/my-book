@@ -110,6 +110,61 @@
       "</p>";
   }
 
+  // 让书脊 / 封面上的标题完整显示：按字数把字号缩到装得下为止
+  function emLen(str) {
+    let w = 0;
+    for (const ch of str) {
+      const c = ch.codePointAt(0);
+      w += c > 0x2e80 ? 1 : ch === " " ? 0.34 : 0.56;
+    }
+    return Math.max(1, w);
+  }
+  function fitLabels() {
+    document.querySelectorAll(".spine__t").forEach((t) => {
+      const box = t.closest(".spine");
+      if (!box) return;
+      const r = box.getBoundingClientRect();
+      if (!r.height) return;
+      const em = emLen(t.textContent);
+      let fs = 11.4;
+      for (; fs > 6.6; fs -= 0.2) {
+        const colW = fs * 1.32;
+        const cols = Math.max(1, Math.floor((r.width - 22) / colW));
+        const perCol = Math.max(1, Math.floor((r.height - 24) / fs));
+        if (em <= cols * perCol * 1.02) break;
+      }
+      t.style.fontSize = fs.toFixed(2) + "px";
+      t.style.lineHeight = "1.06";
+    });
+    document.querySelectorAll(".cover3d__glyph").forEach((g) => {
+      const art = g.parentElement;
+      if (!art) return;
+      const r = art.getBoundingClientRect();
+      if (!r.height) return;
+      const boxH = r.height - 26;
+      const rng = document.createRange();
+      const probe = (f) => {
+        g.style.fontSize = f + "px";
+        g.style.lineHeight = "1.16";
+        rng.selectNodeContents(g);
+        const rects = [...rng.getClientRects()].filter((q) => q.width > 1 && q.height > 1);
+        if (!rects.length) return { n: 1, h: 0 };
+        const top = Math.min(...rects.map((q) => q.top));
+        const bottom = Math.max(...rects.map((q) => q.bottom));
+        const tops = new Set(rects.map((q) => Math.round(q.top)));
+        return { n: tops.size, h: bottom - top };
+      };
+      let fs = 0;
+      for (let f = 44; f >= 14; f -= 1) {
+        const m = probe(f);
+        if (m.h <= boxH && m.n <= 3) { fs = f; break; }
+      }
+      if (!fs) { probe(14); fs = 14; }
+      g.style.fontSize = fs.toFixed(1) + "px";
+      g.style.lineHeight = "1.16";
+    });
+  }
+
   /* ================================================================== student */
   function deckCard(d) {
     const art = d.video
@@ -119,7 +174,7 @@
         ? '<img src="assets/' + d.art + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
         : "";
     const glyph = (d.art || d.video) ? "" :
-      '<span class="cover3d__glyph">' + esc(t(d).replace(/[\uff1a:].*/, "").slice(0, 18)) + "</span>";
+      '<span class="cover3d__glyph"><span class="cover3d__glyph-in">' + bi(d) + "</span></span>";
     return (
       '<button class="cover3d" type="button" data-deck="' + d.key + '" style="--cc:' + d.cc + '">' +
         '<span class="cover3d__art">' + art + glyph + "</span>" +
@@ -170,6 +225,9 @@
       '<p class="chead__lead">' + bi({ zh: st.materials_zh, en: st.materials_en }) + "</p>" +
       "</div></div>" +
       '<div class="grid3">' + decks + "</div>";
+
+    fitLabels();
+    requestAnimationFrame(() => { fitLabels(); setTimeout(fitLabels, 260); });
   }
 
   function chapterHead(id, num, name, role, leadZh, leadEn, leadImg) {
@@ -683,7 +741,8 @@
       document.title = LANG === "zh"
         ? "孙畅宏 · 一本关于不同身份的我的书"
         : "Sun Changhong · A book of my several selves";
-    });
+    
+    requestAnimationFrame(() => { fitLabels(); setTimeout(fitLabels, 220); });});
   }
 
   function indexOf(id) {
