@@ -478,11 +478,11 @@
           '<span class="pill pill--sm">' + bi(onRequest ? { zh: "\u5199\u90AE\u4EF6\u7D22\u53D6", en: "Email me" } : { zh: "\u6253\u5f00\u539f\u4ef6", en: "Open" }) + "</span></a>" +
       "</div>" +
       '<p class="t-small" style="margin-top:14px">' +
-        bi(builtin
-          ? { zh: "\u8fd9\u4efd\u6587\u4ef6\u5df2\u7ecf\u653e\u8fdb homepage \u6587\u4ef6\u5939\u91cc\uff08assets/docs/\uff09\uff0c\u968f\u6587\u4ef6\u5939\u4e00\u8d77\u8d70\u3002",
-              en: "This file lives inside the homepage folder (assets/docs/), so it travels with the site." }
-          : { zh: "\u82e5\u94fe\u63a5\u6253\u4e0d\u5f00\uff0c\u8bf4\u660e\u8be5\u6587\u4ef6\u4e0d\u5728 homepage \u6587\u4ef6\u5939\u5185\u2014\u2014\u5b83\u4f4d\u4e8e\u4e0a\u4e00\u7ea7\u76ee\u5f55\u7684 portfolio \u6587\u4ef6\u5939\u3002",
-              en: "If the link fails, the file lives outside the homepage folder \u2014 in the sibling portfolio folder." }) +
+        (builtin
+          ? bi({ zh: "文件已经放进站点里，点开就能直接看或下载。",
+                 en: "The file ships inside the site and opens or downloads in one click." })
+          : bi({ zh: "该文件在项目文件夹内，点开即可打开。",
+                 en: "The file lives inside the project folder; open it in one click." })) +
       "</p>"
     );
   }
