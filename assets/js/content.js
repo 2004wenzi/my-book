@@ -78,7 +78,7 @@ window.SITE = {
             sum_zh:"给市场营销专业新生看的一支宣传视频，1 分 57 秒。要在一分多钟里回答新生最关心的那句「这个专业到底学什么」，所以我们把课程、项目和人的状态剪在一起，而不是罗列专业介绍。这是课程小组作业；视频随站点打包，点开就能直接播。",
             sum_en:"A 1 min 57 s promo video made for incoming marketing students. The brief was to answer the question a new student actually asks — what does this major really teach — so the cut braids coursework, projects and people rather than listing programme facts. A course group assignment; the file ships with the site and plays right here.",
             files:[{ zh:"面向新生的宣传视频.mp4", en:"Promo video for incoming students.mp4",
-                     href:"assets/docs/mktg4001-promo.mp4", size:"20 MB" }] },
+                     href:"assets/docs/mktg4001-promo.mp4", size:"12 MB" }] },
 
           { id:"water-psa", zh:"整合营销公益广告—《一滴水的葬礼》", en:"Integrated Marketing PSA: The Funeral of a Drop of Water",
             meta:"2026 · 小组 · 公益广告 · 3 分 00 秒", color:"#bfe9dd", dark:false, w:48, h:166,
@@ -204,7 +204,7 @@ window.SITE = {
         meta_zh:"2026 · 小组 · 宣传视频 · 1 分 57 秒", meta_en:"2026 · Group · promo video · 1 min 57 s",
         art:"", video:"assets/docs/mktg4001-promo.mp4", cc:"#3e486f",
         file_zh:"面向新生的宣传视频.mp4", file_en:"Promo video for incoming students.mp4",
-        href:"assets/docs/mktg4001-promo.mp4", size:"20 MB",
+        href:"assets/docs/mktg4001-promo.mp4", size:"12 MB",
         bullets_zh:["回答新生那句「这个专业到底学什么」","课程、项目与人的状态剪在一起，不做专业介绍朗读","站内直接播放；文件随站点一起走"],
         bullets_en:["Answers the new student's question: what does this major actually teach","Braids coursework, projects and people instead of narrating programme facts","Plays in place; the file ships with the site"] },
       { key:"water",    zh:"整合营销公益广告—《一滴水的葬礼》", en:"Integrated Marketing PSA: The Funeral of a Drop of Water",
